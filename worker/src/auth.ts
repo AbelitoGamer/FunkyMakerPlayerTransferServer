@@ -90,8 +90,9 @@ async function toDiscord(env: Env, url: URL): Promise<Response> {
     scope: "identify",
     state: id,
     redirect_uri: callbackUrl(url),
-    // Skip the consent screen for players who already authorized the app.
-    prompt: "none",
+    // Always show Discord's page (account + switch option), even for players who already
+    // authorized the app, so the right account is chosen (owner's request, 2026-11-28).
+    prompt: "consent",
   });
   return Response.redirect(`https://discord.com/oauth2/authorize?${q}`, 302);
 }
