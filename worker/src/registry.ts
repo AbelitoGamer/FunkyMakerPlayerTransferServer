@@ -2449,7 +2449,9 @@ function fileNameWithoutExtension(name: string): string {
   return dot >= 0 ? name.slice(0, dot) : name;
 }
 
-/** A safe file name ending in .fnmm / .zip / .rar (osu! sets: .osz), or "". */
+const FnfLevelExtensions = [".fnmm", ".fmp", ".fml", ".zip", ".rar"];
+
+/** A safe file name ending in .fnmm / .fmp / .fml / .zip / .rar (osu! sets: .osz), or "". */
 export function cleanFileName(fileName: string, osu = false): string {
   const parts = (fileName ?? "").replace(/\\/g, "/").split("/");
   let name = parts[parts.length - 1];
@@ -2461,7 +2463,7 @@ export function cleanFileName(fileName: string, osu = false): string {
   name = out.trim().replace(/\.+$/, "");
   if (name.length > 120) name = name.slice(name.length - 120);
   const ext = extensionOf(name).toLowerCase();
-  const ok = osu ? ext === ".osz" : ext === ".fnmm" || ext === ".zip" || ext === ".rar";
+  const ok = osu ? ext === ".osz" : FnfLevelExtensions.includes(ext);
   return ok && name.length > ext.length ? name : "";
 }
 

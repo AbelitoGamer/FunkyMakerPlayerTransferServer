@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { LeaderboardBook } from "../src/leaderboard-book";
 import { Protocol, normalizeKeys, type PlayerResult, type RoundResult } from "../src/protocol";
 import { cleanFileName, clean, rankResults, roundHalfEven } from "../src/registry";
-import { replayKey } from "../src/replays";
+import { matchReplayKey, replayKey } from "../src/replays";
 import { hasKnownSignature } from "../src/transfers";
 
 const pr = (o: Partial<PlayerResult>): PlayerResult => ({
@@ -122,6 +122,8 @@ describe("helpers", () => {
   it("cleans file names like the old server", () => {
     expect(cleanFileName("C:\\levels\\My Song.fnmm")).toBe("My Song.fnmm");
     expect(cleanFileName("bad<name>.zip")).toBe("bad_name_.zip");
+    expect(cleanFileName("unbeatable.FNMM.fmp")).toBe("unbeatable.FNMM.fmp");
+    expect(cleanFileName("All Stars.FML")).toBe("All Stars.FML");
     expect(cleanFileName("song.exe")).toBe("");
     expect(cleanFileName(".fnmm")).toBe("");
     expect(cleanFileName("set.osz", true)).toBe("set.osz");
@@ -138,6 +140,11 @@ describe("helpers", () => {
     expect(replayKey("p-1", "p-2", lvl.toUpperCase())).toBe(`replays/p-1/p-2/${lvl}.gz`);
     expect(replayKey("../x", "p", lvl)).toBeNull();
     expect(replayKey("p", "o", "nothex")).toBeNull();
+    const match = "0123456789abcdef0123456789abcdef";
+    expect(matchReplayKey(match, "p-1")).toBe(`replays/match/${match}/p-1.gz`);
+    expect(matchReplayKey("../x", "p-1")).toBeNull();
+    expect(matchReplayKey(match, "a/b")).toBeNull();
+    expect(matchReplayKey(match, null)).toBeNull();
     expect(hasKnownSignature(new Uint8Array([0x50, 0x4b, 3, 4]))).toBe(true);
     expect(hasKnownSignature(new Uint8Array([0x52, 0x61, 0x72, 0x21]))).toBe(true);
     expect(hasKnownSignature(new Uint8Array([1, 2, 3, 4]))).toBe(false);

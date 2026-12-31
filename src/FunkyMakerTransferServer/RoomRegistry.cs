@@ -1987,7 +1987,7 @@ public sealed partial class RoomRegistry
         return result;
     }
 
-    /// <summary>A safe file name ending in .fnmm / .zip / .rar (osu! sets: .osz), or "".</summary>
+    /// <summary>A safe file name ending in .fnmm / .fmp / .fml / .zip / .rar (osu! sets: .osz), or "".</summary>
     internal static string CleanFileName(string? fileName, bool osu = false)
     {
         string name = Path.GetFileName((fileName ?? "").Replace('\\', '/').Split('/').Last());
@@ -1997,7 +1997,7 @@ public sealed partial class RoomRegistry
         name = sb.ToString().Trim().TrimEnd('.');
         if (name.Length > 120) name = name[^120..];
         string ext = Path.GetExtension(name).ToLowerInvariant();
-        bool ok = osu ? ext == ".osz" : ext is ".fnmm" or ".zip" or ".rar";
+        bool ok = osu ? ext == ".osz" : ext is ".fnmm" or ".fmp" or ".fml" or ".zip" or ".rar";
         return ok && name.Length > ext.Length ? name : "";
     }
 

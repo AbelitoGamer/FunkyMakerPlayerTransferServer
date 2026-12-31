@@ -29,7 +29,7 @@ export function hasKnownSignature(h: Uint8Array): boolean {
   return h.length >= 4 && ((h[0] === 0x50 && h[1] === 0x4b) || (h[0] === 0x52 && h[1] === 0x61 && h[2] === 0x72 && h[3] === 0x21));
 }
 
-const NotArchive = "The file is not a level archive (.fnmm/.zip/.rar/.osz).";
+const NotArchive = "The file is not a level archive (.fnmm/.fmp/.fml/.zip/.rar/.osz).";
 
 function token(request: Request): string {
   return request.headers.get(Protocol.TokenHeader) ?? "";
